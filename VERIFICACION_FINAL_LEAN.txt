@@ -1,0 +1,13 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — 220_Teorema_3935_TresMenos_Rigidez8567
+Fecha local: 2026-12-31 (Honda, Tolima, Colombia)
+LEAN_NUM_THREADS=1 | lake env lean -j 1
+Teorema3935TresMenos.lean EXIT_CODE=0
+Teorema3935TresMenosVerificado.lean EXIT_CODE=0
+sorry: 0 | sorryAx: 0 | native_decide: 0
+
+=== Salida de #print axioms (Teorema3935TresMenosVerificado.lean) ===
+'Teorema3935TresMenosVerificado.tresMenos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3935TresMenosVerificado.motor1_identidad_tresMenos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3935TresMenosVerificado.motor2_residuo_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3935TresMenosVerificado.motor3_testigo_P0' depends on axioms: [propext]
+'Teorema3935TresMenosVerificado.teorema_maestro_3935' depends on axioms: [propext, Classical.choice, Quot.sound]

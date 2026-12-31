@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Incompatibilidad de la proyecci\'on normalizada en posici\'on 3 con signo negativo en Puente 3}\\[0.4em]
+{\large Teorema \#3935 del \'Indice Maestro de MILO (\path{tresMenos})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\begin{abstract}
+En el problema abierto de existencia de un cuadrado m\'agico $3 \times 3$ primitivo formado por nueve cuadrados enteros estrictamente positivos y distintos con las ocho sumas m\'agicas iguales, el Proyecto MILO organiza la clasificaci\'on de centros con tres factores primos impares $E = p^{2a} q^{2b} s^{2c}$ ($N_3$) seg\'un el n\'umero de parejas opuestas coprimas con el centro. Dentro de la rama de Puente 3 (tres parejas coprimas y un \'unico eje capturado), la secci\'on 8.567 establece la rigidez diof\'antica del modelo alineado con cateto primitivo. En este trabajo se presenta, demuestra y certifica formalmente el Teorema \#3935 del \'Indice Maestro de MILO (\path{tresMenos}), perteneciente a la cadena de 71 teoremas que culmina en las cotas universales $2e < a$ (\#3989), $5e \le 2a$ (\#3995) y la exclusi\'on exterior $a \le 2$ (\#4034), cerrando incondicionalmente las cuatro configuraciones CFF y EFF para $e = p^2 q^b r^c$. Se demuestran adem\'as los motores estructurales asociados ---identidad polin\'omica exacta, umbrales aritm\'eticos y testigos constructivos de necesidad de hip\'otesis--- con doble verificaci\'on independiente en SymPy y Lean 4.36.0 + Mathlib (cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide} y \'unicamente axiomas est\'andar), delimitando con honestidad que el cierre global de $N_3$ y del caso $\omega(E) \ge 4$ permanece abierto.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, rama $N_3$, Puente 3, modelo alineado, rigidez diof\'antica, enteros gaussianos, Lean 4.36.0, Mathlib, SymPy.
+
+\section{Introducci\'on y alcance del resultado}
+El problema del cuadrado m\'agico $3 \times 3$ de nueve cuadrados perfectos enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos y primitivos, con las ocho sumas m\'agicas iguales (tres filas, tres columnas y dos diagonales), constituye uno de los problemas diof\'anticos cl\'asicos m\'as persistentes de la teor\'ia de n\'umeros, estudiado entre otros por Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome y Yamagishi~\cite{RomeYamagishi2021} y Auel y Singer~\cite{AuelSinger2023}.
+En el Proyecto MILO, el centro del cuadrado se parametriza como $E = m(4) = L^2$, donde cada factor primo de $L$ satisface $p \equiv 1 \pmod 4$. Los casos con uno y dos factores primos ($N_1$ y $N_2$) se encuentran cerrados, y la investigaci\'on en $N_3$ analiza los centros triprimos $E = p^{2a} q^{2b} s^{2c}$ ($a, b, c \ge 1$) clasificados por el n\'umero de ejes coprimos con el centro (\path{numero s} $\in \{0, 1, 2, 3, 4\}$).
+
+Dentro de \path{Puente 3} (\path{numero s = 3}), tres de las cuatro parejas opuestas respecto al centro son coprimas con $E$, mientras que el cuarto eje absorbe la captura de al menos un primo. En el bloque~8.567 (\path{FORMAL_N3/Rigidez8567.lean}, l\'ineas L97--L111), se cierra el modelo alineado conservando la primitividad del eje pitag\'orico $(x, y, P)$, paso indispensable de la cadena de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) que demuestra incondicionalmente las cotas $2e < a$ (\path{#3989}), $5e \le 2a$ (\path{#3995}) y la exclusi\'on exterior $a \le 2$ (\path{#4034}).
+
+\medskip\noindent\textbf{Enunciado formal (Teorema \#3935 — \path{tresMenos}).}
+Sea $(P, x, y) \in \mathbb{Z}^3$ un eje primitivo con $P \ge 25$, $P \equiv 1 \pmod 2$, $x^2 + y^2 = P^2$ y $\gcd(x, y) = 1$. Entonces no existen enteros $U, V \in \mathbb{Z}$ tales que $V x + U y = 2 x y + 3 P y$ y $U^2 + V^2 = P^2 + (2y)^2$.
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#3935 cierra de manera 100\,\% incondicional la configuraci\'on algebraica exacta declarada en su enunciado dentro del modelo alineado de \path{Puente 3} en $N_3$, y sirve como pieza estructural verificada dentro de la cadena de 71 teoremas que excluye toda captura unitaria en \path{Puente 3} con $a \le 2$ (en particular las cuatro configuraciones \path{CFF} y \path{EFF} de $e = p^2 q^b r^c$). Por s\'i solo, este resultado no cierra el problema global de $N_3$ (donde siguen abiertos la franja interior $0 < 5e \le 2a$ en \path{Puente 3} unitario, la captura compuesta parcial en \path{Puente 3}, las ramas parciales en \path{Puente 2} y \path{Puente 1} y el ensamblaje maestro) ni el problema general $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Reducci\'on diof\'antica y geometr\'ia del eje primitivo}
+La estructura \path{Eje P x y} encapsula las cuatro propiedades aritm\'eticas que hereda la cuarta potencia gaussiana de un bloque primo $P = p^{2a}$ en \path{Puente 3}:
+\begin{align*}
+P &\ge 25, & P &\equiv 1 \pmod 2, & x^2 + y^2 &= P^2, & \gcd(x, y) &= 1.
+\end{align*}
+En efecto, todo primo $p \equiv 1 \pmod 4$ cumple $p \ge 5$, por lo que $P = p^{2a} \ge 25$ y $P$ es impar; adem\'as, la primitividad del cuadrado m\'agico y la descomposici\'on en $\mathbb{Z}[i]$ aseguran $\gcd(x, y) = 1$.
+
+A partir de estas cuatro hip\'otesis se deducen tres lemas universales de rigidez:
+\begin{enumerate}
+\item \textbf{Coprimalidad con $4x^2$:} como $P$ es impar, $\gcd(P, 2) = 1$. Usando la identidad de B\'ezout $u x + v y = 1$, se verifica directamente que
+\[(v^2 P)\,P + (u^2 x + 2 u v y - v^2 x)\,x = (u x + v y + 1)(u x + v y) - v^2 (x^2 + y^2 - P^2) = 1,\]
+luego $\gcd(P, x) = 1$ y, en consecuencia, $\gcd(P, 4x^2) = 1$.
+\item \textbf{Parametrizaci\'on ortogonal del vector $(U, V)$:} dada una relaci\'on lineal de la forma $V x + U y = B x + A y$, la diferencia $(U - A) y = (B - V) x$ junto con $\gcd(x, y) = 1$ determina un \'unico entero $k \in \mathbb{Z}$ tal que
+\[U = A + k x, \qquad V = B - k y.\]
+\item \textbf{Cota universal por identidad del paralelogramo:} sustituyendo $(U, V) = (A + k x, B - k y)$ y usando $x^2 + y^2 = P^2$, resulta la identidad exacta
+\[k^2 P^2 = 2(U^2 + V^2) + 2(A^2 + B^2) - (U + A)^2 - (V + B)^2.\]
+Cuando $U^2 + V^2 \le 25 P^2$ y $A^2 + B^2 \le 49 P^2$, la no negatividad de los dos cuadrados sustra\'idos impone inmediatamente $k^2 P^2 \le 148 P^2$, esto es, $k^2 \le 148$ ($|k| \le 12$).
+\end{enumerate}
+Finalmente, si una divisibilidad modular exige $P \mid 4 x^2 k_0$ con $k_0^2 P^2 \le 500 P^2$, la coprimalidad $\gcd(P, 4x^2) = 1$ implica $P \mid k_0$; si fuese $k_0 \neq 0$, entonces $k_0^2 \ge P^2 \ge 25^2 = 625 > 500$, contradicci\'on. As\'i se fuerza necesariamente $k_0 = 0$.
+
+\section{Desarrollo algebraico y motores estructurales del Teorema \#3935}
+En el caso espec\'ifico del Teorema \#3935 (\path{tresMenos}), la parametrizaci\'on lineal y la reducci\'on exacta operan con:
+\[A = 3 P,\quad B = 2y,\quad U = 3 P + k x,\quad V = 2y - k y.\]
+Al acoplar esta expresi\'on con la condici\'on de norma y la relaci\'on pitag\'orica $x^2 + y^2 = P^2$, se obtiene la identidad algebraica central verificada simb\'olicamente en SymPy y formalmente en Lean~4:
+\begin{align*}
+(3 P + k x)^2 + (2y - k y)^2 - \bigl(P^2 + (2y)^2\bigr) &= 4 x^2 k + P\bigl(P k^2 - 4 P k + 8 P + 6 k x\bigr) \\ &\quad + (k^2 - 4 k)(x^2 + y^2 - P^2).
+\end{align*}
+De la acotaci\'on $k^2 \le 148$ y el lema de rigidez \path{minimo}/\path{desplaza} (con $P^2 \ge 625 > 500$) se deduce de manera forzosa $k = 0$. Al evaluar la ecuaci\'on resultante en dicho valor, el residuo se colapsa exactamente en:
+\[8 P^2 = 0 \quad (\text{contradicci\'on directa con } P \ge 25 \implies 8 P^2 \ge 5000 > 0).\]
+
+\medskip\noindent\textbf{Necesidad de las hip\'otesis y testigos constructivos.}
+En el caso degenerado $P = 0$, la igualdad $(3P)^2 + (2y)^2 = P^2 + (2y)^2$ se cumple trivialmente para todo $y$, demostrando que $P \ge 25$ (y en particular $P \neq 0$) es indispensable. Esto confirma que ninguna hip\'otesis de \path{tresMenos} es superflua y que el umbral $P \ge 25$ (junto con la imparidad de $P$ y la coprimalidad $\gcd(x, y) = 1$ o $I \neq 0$ seg\'un el caso) es aritm\'eticamente ajustado.
+
+\section{Evidencia aritm\'etica exacta en SymPy}
+Para contrastar independientemente las identidades y obstrucciones del Teorema \#3935, se evalu\'o la estructura sobre las ocho primeras ternas pitag\'oricas primitivas con hipotenusa impar $P \ge 25$ mediante aritm\'etica entera exacta en SymPy (sin punto flotante). Todas las comprobaciones arrojaron \path{SYMPY_ALL_OK}.
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|l|}
+\hline
+$P$ & $x$ & $y$ & $P^2$ & $8 P^2$ & Obstrucci\'on \\
+\hline
+$25$ & $7$ & $24$ & $625$ & $5000$ & $8P^2 \ge 5000 > 0$ \\
+$29$ & $21$ & $20$ & $841$ & $6728$ & $8P^2 \ge 5000 > 0$ \\
+$37$ & $35$ & $12$ & $1369$ & $10952$ & $8P^2 \ge 5000 > 0$ \\
+$41$ & $9$ & $40$ & $1681$ & $13448$ & $8P^2 \ge 5000 > 0$ \\
+$53$ & $45$ & $28$ & $2809$ & $22472$ & $8P^2 \ge 5000 > 0$ \\
+$61$ & $11$ & $60$ & $3721$ & $29768$ & $8P^2 \ge 5000 > 0$ \\
+$65$ & $33$ & $56$ & $4225$ & $33800$ & $8P^2 \ge 5000 > 0$ \\
+$73$ & $55$ & $48$ & $5329$ & $42632$ & $8P^2 \ge 5000 > 0$ \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on aritm\'etica exacta en SymPy del Teorema \#3935 sobre ocho ternas pitag\'oricas primitivas con $P \ge 25$ impar.}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+El paquete autocontenido se compone del extracto puro \path{Teorema3935TresMenos.lean} y del m\'odulo verificado \path{Teorema3935TresMenosVerificado.lean}, compilados en serie con \path{LEAN_NUM_THREADS=1} y \path{lean -j 1} sobre Lean~4.36.0 + Mathlib~v4.36.0, obteniendo \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx}, cero \path{native_decide} y exclusivamente axiomas est\'andar.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{tresMenos} & Exclusi\'on incondicional de $V x + U y = 2xy + 3Py$ y $U^2 + V^2 = P^2 + 4y^2$ bajo \path{Eje P x y}. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_identidad_tresMenos} & Identidad polin\'omica exacta que a\'isla $4 x^2 k$ m\'odulo $P$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_residuo_k0} & Evaluaci\'on exacta en $k = 0$: residuo $8 P^2 \ge 5000$ para todo $P \ge 25$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_testigo_P0} & Testigo degenerado $P = 0$ que acredita la necesidad de la positividad $P \ge 25$. & \path{propext} \\
+\path{teorema_maestro_3935} & Teorema Maestro que cierra la proyecci\'on normalizada en posici\'on 3 ($j < 0$). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y auditor\'ia de axiomas de \path{Teorema3935TresMenosVerificado.lean} en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Magic squares of squares}, arXiv:1908.03236 (2019).
+\bibitem{RomeYamagishi2021} N.~Rome y S.~Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, 2021.
+\bibitem{AuelSinger2023} A.~Auel y N.~Singer, \emph{Magic squares of squares and rational points on surfaces}, 2023.
+\bibitem{MILOFormal} Proyecto MILO, \emph{M\'odulo formal} \path{FORMAL_N3/Rigidez8567.lean} (L97--L111), Honda, Tolima, 2026.
+\bibitem{MILODem} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#3935 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_3935.pdf}, 31 de diciembre de 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa del Teorema \#3935 de MILO}\\[0.4em]
+{\large Incompatibilidad de la proyecci\'on normalizada en posici\'on 3 con signo negativo en Puente 3 (\path{tresMenos})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+Este documento desarrolla sin omisiones la demostraci\'on paso a paso del Teorema \#3935 del \'Indice Maestro de MILO (\path{tresMenos}), perteneciente a la secci\'on 8.567 de la investigaci\'on en $N_3$ para cuadrados m\'agicos $3 \times 3$ primitivos de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) con las ocho sumas m\'agicas iguales.
+
+\medskip\noindent\textbf{Enunciado completo.}
+Sea $(P, x, y) \in \mathbb{Z}^3$ un eje primitivo con $P \ge 25$, $P \equiv 1 \pmod 2$, $x^2 + y^2 = P^2$ y $\gcd(x, y) = 1$. Entonces no existen enteros $U, V \in \mathbb{Z}$ tales que $V x + U y = 2 x y + 3 P y$ y $U^2 + V^2 = P^2 + (2y)^2$.
+
+\medskip\noindent\textbf{Motores estructurales demostrados en \path{Teorema3935TresMenosVerificado.lean}.}
+\begin{enumerate}
+\item \path{tresMenos}: Exclusi\'on incondicional de $V x + U y = 2xy + 3Py$ y $U^2 + V^2 = P^2 + 4y^2$ bajo \path{Eje P x y}.
+\item \path{motor1_identidad_tresMenos}: Identidad polin\'omica exacta que a\'isla $4 x^2 k$ m\'odulo $P$.
+\item \path{motor2_residuo_k0}: Evaluaci\'on exacta en $k = 0$: residuo $8 P^2 \ge 5000$ para todo $P \ge 25$.
+\item \path{motor3_testigo_P0}: Testigo degenerado $P = 0$ que acredita la necesidad de la positividad $P \ge 25$.
+\item \path{teorema_maestro_3935}: Teorema Maestro que cierra la proyecci\'on normalizada en posici\'on 3 ($j < 0$).
+\end{enumerate}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on cierra incondicionalmente la configuraci\'on exacta declarada en el Teorema \#3935 dentro del modelo alineado de \path{Puente 3} (\path{numero s = 3}). En conjunto con los dem\'as 70 teoremas de la cadena (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}), sostiene el cierre incondicional de toda captura unitaria en \path{Puente 3} con $a \le 2$ (incluyendo las cuatro configuraciones \path{CFF} y \path{EFF} para $e = p^2 q^b r^c$). Quedan abiertos el cierre global de $N_3$ (tramo $0 < 5e \le 2a$ en \path{Puente 3} unitario, captura compuesta en \path{Puente 3}, ramas parciales en \path{Puente 2} y \path{Puente 1}) y el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Estructura aritm\'etica de \texttt{Eje P x y} y coprimalidad con $4x^2$}
+Partimos de la estructura \path{Eje P x y} dada por $P \ge 25$, $P \equiv 1 \pmod 2$, $x^2 + y^2 = P^2$ y $\gcd(x, y) = 1$.
+\begin{enumerate}
+\item Como $P \equiv 1 \pmod 2$, existen enteros $1$ y $-\lfloor P/2 \rfloor$ tales que $1\cdot P + (-\lfloor P/2\rfloor)\cdot 2 = 1$, por lo que $\gcd(P, 2) = 1$ y en consecuencia $\gcd(P, 4) = 1$.
+\item Por la hip\'otesis $\gcd(x, y) = 1$, existen $u, v \in \mathbb{Z}$ tales que $u x + v y = 1$. Consideremos los enteros $a_0 = v^2 P$ y $b_0 = u^2 x + 2 u v y - v^2 x$. Expandiendo directamente:
+\begin{align*}
+a_0 P + b_0 x &= v^2 P^2 + u^2 x^2 + 2 u v x y - v^2 x^2 \\
+&= v^2 (P^2 - x^2) + u^2 x^2 + 2 u v x y \\
+&= v^2 y^2 + u^2 x^2 + 2 u v x y = (u x + v y)^2 = 1.
+\end{align*}
+Por consiguiente $\gcd(P, x) = 1$, de donde $\gcd(P, x^2) = 1$.
+\item Combinando $\gcd(P, 4) = 1$ y $\gcd(P, x^2) = 1$ mediante la multiplicatividad de la coprimalidad en $\mathbb{Z}$, concluimos $\gcd(P, 4 x^2) = 1$ (lema \path{inv}).
+\end{enumerate}
+
+\section{Paso 2: Lema de rigidez \texttt{minimo} y umbral $P \ge 25$}
+Supongamos que un entero $k_0 \in \mathbb{Z}$ verifica simult\'aneamente:
+\[P \mid 4 x^2 k_0 \qquad \text{y} \qquad k_0^2 P^2 \le 500 P^2.\]
+Como $\gcd(P, 4 x^2) = 1$ por el Paso~1, el lema de Euclides en $\mathbb{Z}$ implica $P \mid k_0$, es decir, existe $t \in \mathbb{Z}$ con $k_0 = P t$.
+Si fuese $k_0 \neq 0$, entonces $t \neq 0$, luego $t^2 \ge 1$ y
+\[k_0^2 = P^2 t^2 \ge P^2.\]
+Dado que $P \ge 25$, tenemos $P^2 \ge 625 > 500$, de donde $k_0^2 > 500$ y, multiplicando por $P^2 > 0$, resulta $k_0^2 P^2 > 500 P^2$, en contradicci\'on directa con la hip\'otesis $k_0^2 P^2 \le 500 P^2$. Por tanto, necesariamente $k_0 = 0$.
+
+\medskip\noindent\textbf{Corolario de desplazamiento (\path{desplaza}).}
+Si $k \in \mathbb{Z}$ cumple $k^2 P^2 \le 148 P^2$ y $P \mid 4 x^2 (k - 3)$, observemos la identidad de paralelogramo
+\[(k - 3)^2 P^2 + (k + 3)^2 P^2 = 2 k^2 P^2 + 18 P^2.\]
+Como $(k + 3)^2 P^2 \ge 0$ y $k^2 P^2 \le 148 P^2$, se sigue
+\[(k - 3)^2 P^2 \le 2(148 P^2) + 18 P^2 = 314 P^2 \le 500 P^2.\]
+Aplicando el lema \path{minimo} a $k_0 = k - 3$, se concluye $k - 3 = 0$, es decir, $k = 3$.
+
+\section{Paso 3: Parametrizaci\'on ortogonal y cota universal $k^2 \le 148$}
+Dada la relaci\'on lineal $V x + U y = B x + A y$, reescribimos $(U - A) y = (B - V) x$. Como $\gcd(x, y) = 1$, existen $m, n \in \mathbb{Z}$ con $m x + n y = 1$. Definiendo $k = m (U - A) + n (B - V)$, comprobamos por \'algebra exacta:
+\begin{align*}
+k x &= m x (U - A) + n x (B - V) = m x (U - A) + n y (U - A) = (m x + n y)(U - A) = U - A, \\
+k y &= m y (U - A) + n y (B - V) = m x (B - V) + n y (B - V) = (m x + n y)(B - V) = B - V.
+\end{align*}
+Por consiguiente $U = A + k x$ y $V = B - k y$ (lema \path{vector}).
+
+A continuaci\'on, usando $x^2 + y^2 = P^2$, desarrollamos:
+\begin{align*}
+2(U^2 + V^2) + 2(A^2 + B^2) - (U + A)^2 - (V + B)^2
+&= (U - A)^2 + (V - B)^2 \\
+&= (k x)^2 + (-k y)^2 = k^2 (x^2 + y^2) = k^2 P^2.
+\end{align*}
+Bajo las cotas $U^2 + V^2 \le 25 P^2$ y $A^2 + B^2 \le 49 P^2$ (ambas consecuencias directas de $|x|, |y| \le P$ y la ecuaci\'on de norma de cada caso), se obtiene inmediatamente
+\[k^2 P^2 \le 2(25 P^2) + 2(49 P^2) = 148 P^2,\]
+lo que limita el par\'ametro entero a $|k| \le 12$ independientemente del tama\~no de $P$.
+
+\section{Paso 4: Derivaci\'on exacta y contradicci\'on final del Teorema \#3935}
+Especializando la parametrizaci\'on anterior al Teorema \#3935 (\path{tresMenos}), se tiene:
+\[A = 3 P,\quad B = 2y,\quad U = 3 P + k x,\quad V = 2y - k y.\]
+La identidad polin\'omica exacta que acopla la ecuaci\'on lineal con la ecuaci\'on de norma y la circunferencia pitag\'orica $x^2 + y^2 = P^2$ es:
+\begin{align*}
+(3 P + k x)^2 + (2y - k y)^2 - \bigl(P^2 + (2y)^2\bigr) &= 4 x^2 k + P\bigl(P k^2 - 4 P k + 8 P + 6 k x\bigr) \\ &\quad + (k^2 - 4 k)(x^2 + y^2 - P^2).
+\end{align*}
+Al imponer $x^2 + y^2 = P^2$, el t\'ermino residual proporcional a $x^2 + y^2 - P^2$ se anula id\'enticamente, dejando una congruencia exacta m\'odulo $P$ que fuerza $k = 0$ por el Paso~2 (o bien la reducci\'on en ocho ramas de signos con simetr\'ia antipodal $(x, y) \mapsto (-x, -y)$ en los teoremas de cobertura de signos). Al sustituir dicho valor forzado, obtenemos la obstrucci\'on final:
+\[8 P^2 = 0 \quad (\text{contradicci\'on directa con } P \ge 25 \implies 8 P^2 \ge 5000 > 0).\]
+Esta contradicci\'on cierra por completo la prueba de \path{tresMenos}.
+
+\section{Paso 5: Necesidad de hip\'otesis y verificaci\'on simb\'olica en SymPy}
+La necesidad de las hip\'otesis estructurales queda acreditada expl\'icitamente:
+En el caso degenerado $P = 0$, la igualdad $(3P)^2 + (2y)^2 = P^2 + (2y)^2$ se cumple trivialmente para todo $y$, demostrando que $P \ge 25$ (y en particular $P \neq 0$) es indispensable.
+
+Adem\'as, la siguiente tabla recoge la comprobaci\'on exacta en SymPy (aritm\'etica entera arbitraria, \path{SYMPY_ALL_OK}) sobre las ocho primeras ternas pitag\'oricas primitivas con $P \ge 25$ impar, mostrando en todos los casos el car\'acter no nulo de la obstrucci\'on final.
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|l|}
+\hline
+$P$ & $x$ & $y$ & $P^2$ & $8 P^2$ & Obstrucci\'on \\
+\hline
+$25$ & $7$ & $24$ & $625$ & $5000$ & $8P^2 \ge 5000 > 0$ \\
+$29$ & $21$ & $20$ & $841$ & $6728$ & $8P^2 \ge 5000 > 0$ \\
+$37$ & $35$ & $12$ & $1369$ & $10952$ & $8P^2 \ge 5000 > 0$ \\
+$41$ & $9$ & $40$ & $1681$ & $13448$ & $8P^2 \ge 5000 > 0$ \\
+$53$ & $45$ & $28$ & $2809$ & $22472$ & $8P^2 \ge 5000 > 0$ \\
+$61$ & $11$ & $60$ & $3721$ & $29768$ & $8P^2 \ge 5000 > 0$ \\
+$65$ & $33$ & $56$ & $4225$ & $33800$ & $8P^2 \ge 5000 > 0$ \\
+$73$ & $55$ & $48$ & $5329$ & $42632$ & $8P^2 \ge 5000 > 0$ \\
+\hline
+\end{tabular}
+\tablacaption{Comprobaci\'on aritm\'etica exacta en SymPy del Teorema \#3935 sobre ocho ternas pitag\'oricas primitivas.}
+\end{center}
+
+\medskip\noindent\textbf{Auditor\'ia de cotas del par\'ametro entero $k$ y margen de seguridad en $P \ge 25$.}
+Dado que $k^2 \le 148$ restringe el par\'ametro a $|k| \le 12$, la m\'axima distancia posible respecto al centro $k = 3$ es $|k - 3| \le 15$, con $(k - 3)^2 \le 225$, mientras que la cota global del lema \path{desplaza} arroja $(k - 3)^2 \le 314 < 500 < 625 = 25^2 \le P^2$. La siguiente tabla resume el margen exacto de separaci\'on para los primeros primos $p \equiv 1 \pmod 4$ (con $P = p^2$ en el exponente m\'inimo $a = 1$):
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+Primo $p$ & $P = p^2$ & $P^2 = p^4$ & Cota m\'axima $500$ & Margen $P^2 - 500$ \\
+\hline
+$5$ & $25$ & $625$ & $500$ & $+125 > 0$ \\
+$13$ & $169$ & $28\,561$ & $500$ & $+28\,061 > 0$ \\
+$17$ & $289$ & $83\,521$ & $500$ & $+83\,021 > 0$ \\
+$29$ & $841$ & $707\,281$ & $500$ & $+706\,781 > 0$ \\
+$37$ & $1\,369$ & $1\,874\,161$ & $500$ & $+1\,873\,661 > 0$ \\
+$41$ & $1\,681$ & $2\,825\,761$ & $500$ & $+2\,825\,261 > 0$ \\
+\hline
+\end{tabular}
+\tablacaption{Margen estricto de separaci\'on $P^2 - 500 > 0$ para todo primo $p \equiv 1 \pmod 4$.}
+\end{center}
+
+\section{Paso 6: Verificaci\'on expl\'icita de las cotas de norma $U^2 + V^2 \le 25 P^2$ y $A^2 + B^2 \le 49 P^2$}
+Para que la aplicaci\'on del lema \path{limite} en el Paso~3 sea completamente autocontenida, comprobamos expl\'icitamente las dos cotas cuadr\'aticas a partir de $x^2 + y^2 = P^2$ sin invocar ninguna hip\'otesis adicional sobre signos de $x$ o $y$:
+\begin{enumerate}
+\item De $x^2 + y^2 = P^2$ se deduce $x^2 \le P^2$ y $y^2 \le P^2$, y por las identidades $(P \pm x)^2 = P^2 \pm 2 P x + x^2 \ge 0$ se tiene $-2 P^2 \le 2 P x \le 2 P^2$, es decir, $|P x| \le P^2$.
+\item En posici\'on 2 ($j > 0$, Teorema \#3933):
+\begin{align*}
+U^2 + V^2 &= (P - 3x)^2 + y^2 = P^2 - 6 P x + 9 x^2 + (P^2 - x^2) \\
+&= 2 P^2 - 6 P x + 8 x^2 \le 2 P^2 + 6 P^2 + 8 P^2 = 16 P^2 \le 25 P^2,
+\end{align*}
+mientras que $A^2 + B^2 = 0^2 + (2y)^2 = 4 y^2 \le 4 P^2 \le 49 P^2$.
+\item En posici\'on 2 ($j < 0$, Teorema \#3934):
+\begin{align*}
+U^2 + V^2 &= (P - x)^2 + 9 y^2 = P^2 - 2 P x + x^2 + 9(P^2 - x^2) \\
+&= 10 P^2 - 2 P x - 8 x^2 \le 12 P^2 \le 25 P^2,
+\end{align*}
+y adem\'as $A^2 + B^2 = 4(P - x)^2 = 4 P^2 - 8 P x + 4 x^2 \le 16 P^2 \le 49 P^2$.
+\item En posici\'on 3 ($j < 0$, Teorema \#3935):
+\[U^2 + V^2 = P^2 + 4 y^2 \le 5 P^2 \le 25 P^2, \qquad A^2 + B^2 = 9 P^2 + 4 y^2 \le 13 P^2 \le 49 P^2.\]
+\end{enumerate}
+En los tres casos las cotas universales $U^2 + V^2 \le 25 P^2$ y $A^2 + B^2 \le 49 P^2$ se verifican con holgura, validando uniformemente $k^2 P^2 \le 148 P^2$ y $|k| \le 12$.
+
+\section{Paso 7: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Todos los pasos anteriores est\'an formalizados sin omisiones en los dos archivos Lean~4 del paquete:
+\begin{itemize}
+\item Extracto puro autocontenido: \path{Teorema3935TresMenos.lean}.
+\item Objetivo verificado con motores estructurales: \path{Teorema3935TresMenosVerificado.lean}.
+\end{itemize}
+Ambos archivos fueron compilados en serie en Lean~4.36.0 + Mathlib~v4.36.0 con un solo hilo (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}), obteniendo \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx} y cero \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{tresMenos} & Exclusi\'on incondicional de $V x + U y = 2xy + 3Py$ y $U^2 + V^2 = P^2 + 4y^2$ bajo \path{Eje P x y}. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_identidad_tresMenos} & Identidad polin\'omica exacta que a\'isla $4 x^2 k$ m\'odulo $P$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_residuo_k0} & Evaluaci\'on exacta en $k = 0$: residuo $8 P^2 \ge 5000$ para todo $P \ge 25$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_testigo_P0} & Testigo degenerado $P = 0$ que acredita la necesidad de la positividad $P \ge 25$. & \path{propext} \\
+\path{teorema_maestro_3935} & Teorema Maestro que cierra la proyecci\'on normalizada en posici\'on 3 ($j < 0$). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia formal y axiomas certificados de \path{Teorema3935TresMenosVerificado.lean}.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance.}
+El Teorema \#3935 queda certificado al 100\,\% como pieza de la cadena de 71 teoremas de \path{Puente 3} unitario en $N_3$. El cierre global de $N_3$ y el problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos y separados de este resultado.
+\end{document}

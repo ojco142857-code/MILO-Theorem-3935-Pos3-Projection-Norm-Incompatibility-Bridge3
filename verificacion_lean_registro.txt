@@ -1,0 +1,18 @@
+Teorema #3935 de MILO (tresMenos)
+Fecha: 2026-12-31 (Honda, Tolima, Colombia)
+Toolchain: leanprover/lean4:v4.36.0
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+STDOUT_1:
+
+STDOUT_2:
+'Teorema3935TresMenosVerificado.tresMenos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3935TresMenosVerificado.motor1_identidad_tresMenos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3935TresMenosVerificado.motor2_residuo_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3935TresMenosVerificado.motor3_testigo_P0' depends on axioms: [propext]
+'Teorema3935TresMenosVerificado.teorema_maestro_3935' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR_1:
+
+STDERR_2:
+
